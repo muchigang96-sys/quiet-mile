@@ -1,0 +1,15 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Пирмонт · Альбукерке</title>
+<style>
+body{background:#f3ebd8;color:#223736;font:16px/1.5 system-ui;margin:3% auto;width:min(92%,1024px)}h1{margin:10px 0;font:clamp(36px,5vw,68px) Georgia}p{max-width:75ch}nav{display:flex;gap:5px;flex-wrap:wrap;margin:20px 0}a{color:#8b442c}button{padding:12px;border:1px solid #b5a78d;font:inherit;background:transparent;color:#223736;cursor:pointer}button[aria-pressed=true]{background:#223736;color:#fff}img{width:100%;display:block}footer{border-top:1px solid #baad99;margin:18px 0;padding:20px 0}
+</style>
+<a href="../">← В игру</a><h1>Пирмонт, Альбукерке</h1>
+<p>Квартал у места старта · 724 × 655 м. Выберите этап, чтобы рассмотреть план. На первом показана более широкая область выгрузки.</p>
+<nav></nav><p id="info"></p><img alt="План квартала" src="01.svg">
+<footer>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0 · Bernalillo County GIS<br>
+<a href="piermont.geojson">GeoJSON</a> · <a href="district.json">Игровые данные района</a> · <a href="abq.overpassql">Запрос Overpass</a></footer>
+<script>
+const names=['Исходная карта','Участки','Дворы','Крыши','Выезды'];
+const notes=['Коричневым показаны строения, синим бассейны. Данные получены из OpenStreetMap через Overpass.','Светлые полосы ведут к улицам. Границы участков вычислены по контурам зданий и дорог. Это приближённый план.','Зелёные отметки обозначают деревья, бирюзовые — бассейны. Часть обстановки добавлена по правилам свободного места.','У зданий сохранены контуры OSM. Цвет и форма кровли при отсутствии тегов подобраны по правилам. Стартовый дом сохранён отдельно.','Жёлтым показаны улицы, тёмными линиями — 420 въездов. Зелёным отмечены 211 машин, для которых симуляция нашла маршрут выезда с возвращением.'];
+const buttons=names.map((label,i)=>{const b=document.createElement('button');b.textContent='0'+(i+1)+'  '+label;b.onclick=()=>{buttons.forEach((v,j)=>v.setAttribute('aria-pressed',j===i));document.querySelector('img').src='0'+(i+1)+'.svg';document.querySelector('#info').textContent=notes[i];location.hash=i+1};document.querySelector('nav').append(b);return b});
+(buttons[Number(location.hash.slice(1))-1]||buttons[0]).click();
+</script></html>
