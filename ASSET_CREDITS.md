@@ -133,3 +133,7 @@ Crossroads Motel и Dog House Drive In: оригинальные модели, �
 ### Окружение съёмочных кварталов
 
 `src/neighborhood-context.js`, `src/neighborhood-houses.js`, `src/neighborhood-streets.js`, `src/neighborhood-street-renderer.js`, `src/street-junctions.js`: собственные правила застройки, геометрия, атлас уличных табличек и детали окружения. Фотореференсы и ограничения: [neighborhoods.md](docs/references/neighborhoods.md). Изображения источников не включались в ассеты. Используются уже включённые GIS-данные и CC0-растения; их атрибуция приведена выше.
+
+### Карта города
+
+[City Neighborhood Associations](https://www.arcgis.com/home/item.html?id=c99e0ddd2ede4c57bf7f4a9bfd3ea82e) — контуры 144 ассоциаций. [© OpenStreetMap contributors, ODbL](https://www.openstreetmap.org/copyright) — дополнительные границы, кварталы и ориентиры. Дорожная сеть Bernalillo County.
